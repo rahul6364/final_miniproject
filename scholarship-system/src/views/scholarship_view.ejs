@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scholarship View (Using SQL VIEW)</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+
+<body class="p-4">
+
+    <h2 class="mb-4">Scholarship Data (Fetched Using SQL VIEW)</h2>
+
+    <a href="/admin/dashboard" class="btn btn-secondary mb-3">⬅ Back to Dashboard</a>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Scholarship Name</th>
+                <th>Amount</th>
+                <th>Deadline</th>
+                <th>Provider</th>
+                <th>Min Income</th>
+                <th>Min Percentage</th>
+                <th>Gender</th>
+                <th>Community</th>
+                <th>Sports Req</th>
+                <th>Disability Req</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <% data.forEach(row => { %>
+                <tr>
+                    <td><%= row.scholarship_id %></td>
+                    <td><%= row.scholarship_name %></td>
+                    <td><%= row.amount %></td>
+                    <td><%= row.deadline %></td>
+                    <td><%= row.provider_name %></td>
+                    <td><%= row.min_income %></td>
+                    <td><%= row.min_percentage %></td>
+                    <td><%= row.gender %></td>
+                    <td><%= row.community %></td>
+                    <td><%= row.sports_required %></td>
+                    <td><%= row.disability_required %></td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+
+</body>
+</html>
